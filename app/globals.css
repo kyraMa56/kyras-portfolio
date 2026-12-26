@@ -1,0 +1,241 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --pink: #ef72a4;
+  --raspberry: #a8234d;
+  --space: #000000;
+  --sky: #93c5f2;
+  --navy: #2c5f9e;
+  --cloud: #eaf2f6;
+  --cream: #fbf3e4;
+  --ink: #1b1b1f;
+  --soil: #3c2a1d;
+  --root: #c9a77c;
+  --slate: #4f555e;
+  --mortar: #c8ced6;
+
+  --background: var(--pink);
+  --foreground: var(--raspberry);
+  --card: var(--cloud);
+  --card-foreground: var(--navy);
+  --popover: var(--cloud);
+  --popover-foreground: var(--navy);
+  --primary: var(--raspberry);
+  --primary-foreground: var(--cream);
+  --secondary: var(--sky);
+  --secondary-foreground: var(--navy);
+  --muted: var(--cloud);
+  --muted-foreground: var(--navy);
+  --accent: var(--pink);
+  --accent-foreground: var(--raspberry);
+  --destructive: #d4183d;
+  --border: color-mix(in oklab, var(--navy) 20%, transparent);
+  --input: color-mix(in oklab, var(--navy) 20%, transparent);
+  --ring: var(--navy);
+  --radius: 1.5rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-josefin), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-londrina), var(--font-josefin), sans-serif;
+
+  --color-pink: var(--pink);
+  --color-raspberry: var(--raspberry);
+  --color-space: var(--space);
+  --color-sky: var(--sky);
+  --color-navy: var(--navy);
+  --color-cloud: var(--cloud);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-soil: var(--soil);
+  --color-root: var(--root);
+  --color-slate: var(--slate);
+  --color-mortar: var(--mortar);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@keyframes card-deal {
+  from {
+    transform: perspective(800px) rotateY(90deg) scale(0.9);
+  }
+  to {
+    transform: perspective(800px) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes bird-fly {
+  from {
+    transform: translate3d(-12vw, 0, 0);
+  }
+  50% {
+    transform: translate3d(50vw, -4vh, 0);
+  }
+  to {
+    transform: translate3d(112vw, 2vh, 0);
+  }
+}
+
+@keyframes bird-flap {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(-0.35);
+  }
+}
+
+@keyframes hint-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes card-drop {
+  from {
+    transform: translateY(-38px) rotate(-8deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes shooting-star {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-24deg) scaleX(0.2);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  10% {
+    transform: translate3d(-38vw, 17vh, 0) rotate(-24deg) scaleX(1);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(-38vw, 17vh, 0) rotate(-24deg) scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+.card-back {
+  background-color: var(--raspberry);
+  background-image: repeating-linear-gradient(45deg, transparent 0 2px, color-mix(in oklab, var(--pink) 55%, transparent) 2px 3px),
+    repeating-linear-gradient(-45deg, transparent 0 2px, color-mix(in oklab, var(--pink) 55%, transparent) 2px 3px);
+}
+
+.animate-card-drop {
+  animation: card-drop 340ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+.animate-shooting-star {
+  animation: shooting-star var(--shoot-duration, 9s) ease-out infinite;
+}
+.animate-sway {
+  transform-origin: 50% 100%;
+  animation: sway 6s ease-in-out infinite;
+}
+
+.root-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--grow, 0));
+}
+
+.animate-card-deal {
+  animation: card-deal 380ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.animate-twinkle {
+  animation: twinkle var(--twinkle-duration, 3s) ease-in-out infinite;
+}
+.animate-bird-fly {
+  animation: bird-fly var(--fly-duration, 24s) linear infinite;
+}
+.animate-bird-flap {
+  transform-origin: 50% 55%;
+  animation: bird-flap var(--flap-duration, 0.7s) ease-in-out infinite;
+}
+.animate-hint-bob {
+  animation: hint-bob 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle,
+  .animate-bird-fly,
+  .animate-bird-flap,
+  .animate-hint-bob,
+  .animate-card-deal,
+  .animate-card-drop,
+  .animate-shooting-star,
+  .animate-sway {
+    animation: none;
+  }
+  .animate-shooting-star {
+    display: none;
+  }
+  .root-draw {
+    stroke-dashoffset: 0;
+  }
+}
